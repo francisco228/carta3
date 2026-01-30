@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>San Valentin Carta 1v</title>
+</head>
+<body>
+    <h1>¡Feliz San Valentín! ❤️</h1>
+    <div class="contenedor">
+        <div class="envoltura-sobre">
+            <div class="sobre">
+                <div class="carta">
+                    <div class="contenido">
+                        <strong>para la niña bonita </strong>
+                        <p>
+                           Hola, Nancy 🌸
+¿Cómo estás? Espero que muy bien. hoy te tocó trabajar, chale.
+
+Solo quería agradecerte por darme la oportunidad de conocerte y de formar parte de tu vida, aunque sea por estos pocos meses. Para mí ha sido algo muy bonito y me hace feliz.
+
+Sé que hoy probablemente recibas muchas flores y chocolates, pero yo hice una página, jajaj. Y es que me sorprende cómo una persona puede alegrarte los días así, sin más. Cada vez que te veo me sacas una sonrisa sincera, y cuando escucho tus audios o tu voz, el tiempo se me detiene un poquito, jajaj.
+Y sin mencionar tus ojos… me gusta verlos.
+
+Me gustaría poder verte más seguido, aunque sé que no siempre se puede, ¿verdad? La verdad me dio algo de miedo mandarte esto, porque no quiero hacer que te alejes, jajaj, pero dice una niña muy lista que el que no arriesga no gana. No sé si vaya a ganar o perder, pero igual quería que lo supieras.
+
+Independientemente de lo que pase, te he llegado a apreciar y me gustaría seguir conociéndote y, de vez en cuando, poder salir mas seguido y poder verte feliz .
+
+Eres una niña muy bonita y especial, y hablar contigo alegra mis días. y la verdad pues tu eres la que me mueve el tapete jaja bueno yo crero que ya sabes jajaj 
+Que tengas un lindo San Valentín.
+te dejo una cancioncita jaja por la parte de que tienes 10 en tu perfil 
+
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="corazon"></div>
+            <div class="solapa-derecha"></div>
+            <div class="solapa-izquierda"></div>
+        </div>
+    </div>
+    <!-- <script src="script_v2.js"></script> -->
+     <script src="script_v2.js"></script>
+<div class="button-container">
+    <button id="playButton1">Púchame 🎶</button>
+    <audio id="audioPlayer1" loop>
+      <source src="musica/Ulices Chaidez - Te Regalo (Letra).mp3" type="audio/mp3">
+    </audio>
+
+</div>
+
+<script>
+  /* 🎵 AUDIO */
+  function controlarAudio(botonId, audioId) {
+    const boton = document.getElementById(botonId);
+    const audio = document.getElementById(audioId);
+
+    boton.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        boton.innerText = "Páusame ⏸";
+      } else {
+        audio.pause();
+        boton.innerText = "Púchame 🎵";
+      }
+    });
+  }
+
+  controlarAudio('playButton1', 'audioPlayer1');
+  controlarAudio('playButton2', 'audioPlayer2');
+
+  /* 💖 NIÑA BONITA RANDOM */
+  const fireworks = document.getElementById('fireworks');
+
+  function crearTextoRandom() {
+    const texto = document.createElement('div');
+    texto.className = 'text-firework';
+    texto.innerText = 'niña bonita';
+
+    const x = Math.random() * 90;
+    const y = Math.random() * 90;
+
+    texto.style.left = x + '%';
+    texto.style.top = y + '%';
+
+    fireworks.appendChild(texto);
+
+    setTimeout(() => {
+      texto.remove();
+    }, 4000);
+  }
+
+  setInterval(crearTextoRandom, 700);
+</script>
+</body>
+</html>
